@@ -1,0 +1,41 @@
+# This is the name of your workflow
+# It shows up in the "Actions" tab on GitHub
+name: Hello World
+
+# "on" defines WHEN this workflow should run
+# Here we're saying: run this whenever someone pushes code to the main branch
+on:
+  push:
+    branches: [ main ]   # only trigger on the "main" branch, not other branches
+
+# "jobs" is where you define WHAT to do
+# You can have multiple jobs - each runs on its own machine
+jobs:
+
+  # "say-hello" is just the name we gave this job (you can name it anything)
+  say-hello:
+
+    # This tells GitHub WHICH machine to use
+    # ubuntu-latest = a fresh Linux machine (most common choice)
+    runs-on: ubuntu-latest
+
+    # "steps" are the actual tasks that run one by one, top to bottom
+    steps:
+
+      # Step 1: Download your repo's code onto the machine
+      # Without this step, the runner has NO idea what's in your repo
+      - name: Checkout code
+        uses: actions/checkout@v4   # "uses" means use a pre-built action from GitHub marketplace
+
+      # Step 2: Install Python on the machine
+      # The runner is a blank machine - Python is NOT installed by default
+      - name: Set up Python
+        uses: actions/setup-python@v5   # pre-built action that installs Python for us
+        with:
+          python-version: '3.11'   # specify exactly which Python version you want
+
+      # Step 3: Run your actual command
+      # "run" means execute this as a shell command
+      - name: Run script
+        run: python -c "print('Hello from GitHub Actions!')"
+        # -c means "run this string as Python code directly" (no .py file needed)
